@@ -1,0 +1,218 @@
+[
+ {
+  "category": "Sembako",
+  "name": "Beras Pulen 5 kg",
+  "stock": 18,
+  "min_stock": 5,
+  "cost_price": 68000,
+  "sell_price": 74000
+ },
+ {
+  "category": "Sembako",
+  "name": "Beras Premium 5 kg",
+  "stock": 12,
+  "min_stock": 5,
+  "cost_price": 72000,
+  "sell_price": 78000
+ },
+ {
+  "category": "Sembako",
+  "name": "Gula Pasir 1 kg",
+  "stock": 25,
+  "min_stock": 8,
+  "cost_price": 16500,
+  "sell_price": 18000
+ },
+ {
+  "category": "Sembako",
+  "name": "Minyak Goreng 1 L",
+  "stock": 30,
+  "min_stock": 10,
+  "cost_price": 16000,
+  "sell_price": 18000
+ },
+ {
+  "category": "Sembako",
+  "name": "Telur Ayam 1 kg",
+  "stock": 14,
+  "min_stock": 6,
+  "cost_price": 27000,
+  "sell_price": 30000
+ },
+ {
+  "category": "Sembako",
+  "name": "Tepung Terigu 1 kg",
+  "stock": 16,
+  "min_stock": 6,
+  "cost_price": 11000,
+  "sell_price": 13000
+ },
+ {
+  "category": "Sembako",
+  "name": "Mie Instan Goreng",
+  "stock": 4,
+  "min_stock": 12,
+  "cost_price": 2900,
+  "sell_price": 3500
+ },
+ {
+  "category": "Sembako",
+  "name": "Mie Instan Kuah",
+  "stock": 48,
+  "min_stock": 12,
+  "cost_price": 2800,
+  "sell_price": 3400
+ },
+ {
+  "category": "Minuman",
+  "name": "Air Mineral 600 ml",
+  "stock": 36,
+  "min_stock": 12,
+  "cost_price": 2300,
+  "sell_price": 3000
+ },
+ {
+  "category": "Minuman",
+  "name": "Teh Celup isi 25",
+  "stock": 15,
+  "min_stock": 5,
+  "cost_price": 5500,
+  "sell_price": 7000
+ },
+ {
+  "category": "Minuman",
+  "name": "Kopi Sachet",
+  "stock": 80,
+  "min_stock": 20,
+  "cost_price": 1200,
+  "sell_price": 1500
+ },
+ {
+  "category": "Minuman",
+  "name": "Susu Kental Manis",
+  "stock": 11,
+  "min_stock": 5,
+  "cost_price": 9500,
+  "sell_price": 11000
+ },
+ {
+  "category": "Minuman",
+  "name": "Teh Kemasan Botol",
+  "stock": 12,
+  "min_stock": 6,
+  "cost_price": 4000,
+  "sell_price": 5000
+ },
+ {
+  "category": "Makanan Ringan",
+  "name": "Keripik Singkong",
+  "stock": 20,
+  "min_stock": 6,
+  "cost_price": 5000,
+  "sell_price": 6500
+ },
+ {
+  "category": "Makanan Ringan",
+  "name": "Biskuit Marie",
+  "stock": 22,
+  "min_stock": 6,
+  "cost_price": 6500,
+  "sell_price": 8000
+ },
+ {
+  "category": "Makanan Ringan",
+  "name": "Wafer Cokelat",
+  "stock": 3,
+  "min_stock": 8,
+  "cost_price": 1800,
+  "sell_price": 2500
+ },
+ {
+  "category": "Makanan Ringan",
+  "name": "Permen (per butir)",
+  "stock": 150,
+  "min_stock": 30,
+  "cost_price": 300,
+  "sell_price": 500
+ },
+ {
+  "category": "Bumbu Dapur",
+  "name": "Garam Halus",
+  "stock": 14,
+  "min_stock": 5,
+  "cost_price": 3500,
+  "sell_price": 5000
+ },
+ {
+  "category": "Bumbu Dapur",
+  "name": "Kecap Manis 500 ml",
+  "stock": 10,
+  "min_stock": 4,
+  "cost_price": 14000,
+  "sell_price": 17000
+ },
+ {
+  "category": "Bumbu Dapur",
+  "name": "Bawang Merah 1/4 kg",
+  "stock": 8,
+  "min_stock": 3,
+  "cost_price": 9000,
+  "sell_price": 11000
+ },
+ {
+  "category": "Bumbu Dapur",
+  "name": "Bawang Putih 1/4 kg",
+  "stock": 2,
+  "min_stock": 3,
+  "cost_price": 8000,
+  "sell_price": 10000
+ },
+ {
+  "category": "Bumbu Dapur",
+  "name": "Penyedap Rasa Sachet",
+  "stock": 60,
+  "min_stock": 15,
+  "cost_price": 500,
+  "sell_price": 1000
+ },
+ {
+  "category": "Kebutuhan Rumah",
+  "name": "Sabun Cuci Piring 800 ml",
+  "stock": 9,
+  "min_stock": 4,
+  "cost_price": 14000,
+  "sell_price": 17000
+ },
+ {
+  "category": "Kebutuhan Rumah",
+  "name": "Deterjen Bubuk 800 g",
+  "stock": 10,
+  "min_stock": 4,
+  "cost_price": 15000,
+  "sell_price": 18000
+ },
+ {
+  "category": "Kebutuhan Rumah",
+  "name": "Sabun Mandi Batang",
+  "stock": 24,
+  "min_stock": 8,
+  "cost_price": 3000,
+  "sell_price": 4000
+ },
+ {
+  "category": "Kebutuhan Rumah",
+  "name": "Pasta Gigi",
+  "stock": 12,
+  "min_stock": 4,
+  "cost_price": 8500,
+  "sell_price": 11000
+ },
+ {
+  "category": "Kebutuhan Rumah",
+  "name": "Gas Elpiji 3 kg",
+  "stock": 7,
+  "min_stock": 3,
+  "cost_price": 20000,
+  "sell_price": 23000
+ }
+]

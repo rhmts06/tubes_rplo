@@ -1,0 +1,1682 @@
+[
+ {
+  "days_ago": 13,
+  "time": "08:35:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 1
+   },
+   {
+    "product": "Beras Premium 5 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 13,
+  "time": "08:35:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 13,
+  "time": "12:37:00",
+  "payment_method": "utang",
+  "customer_name": "Kak Dewi",
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 5
+   },
+   {
+    "product": "Beras Premium 5 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 13,
+  "time": "16:19:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 2
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 2
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 13,
+  "time": "17:34:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 13,
+  "time": "17:37:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 6
+   }
+  ]
+ },
+ {
+  "days_ago": 12,
+  "time": "09:47:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 2
+   },
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 1
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 2
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 12,
+  "time": "09:48:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Gas Elpiji 3 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Wafer Cokelat",
+    "quantity": 4
+   }
+  ]
+ },
+ {
+  "days_ago": 12,
+  "time": "11:33:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 6
+   },
+   {
+    "product": "Kecap Manis 500 ml",
+    "quantity": 1
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 1
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 5
+   }
+  ]
+ },
+ {
+  "days_ago": 12,
+  "time": "11:45:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 3
+   },
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 2
+   },
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 2
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 12,
+  "time": "16:31:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 3
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Pasta Gigi",
+    "quantity": 3
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 12,
+  "time": "20:28:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Biskuit Marie",
+    "quantity": 3
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Wafer Cokelat",
+    "quantity": 6
+   }
+  ]
+ },
+ {
+  "days_ago": 11,
+  "time": "07:09:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 5
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 1
+   },
+   {
+    "product": "Pasta Gigi",
+    "quantity": 2
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 11,
+  "time": "08:55:00",
+  "payment_method": "utang",
+  "customer_name": "Daeng Ical",
+  "items": [
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 5
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 11,
+  "time": "09:33:00",
+  "payment_method": "utang",
+  "customer_name": "Kak Dewi",
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 6
+   },
+   {
+    "product": "Permen (per butir)",
+    "quantity": 3
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 4
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 11,
+  "time": "14:07:00",
+  "payment_method": "utang",
+  "customer_name": "Daeng Ical",
+  "items": [
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 5
+   },
+   {
+    "product": "Pasta Gigi",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 11,
+  "time": "16:03:00",
+  "payment_method": "utang",
+  "customer_name": "Kak Dewi",
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 4
+   },
+   {
+    "product": "Gas Elpiji 3 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 1
+   },
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 11,
+  "time": "17:47:00",
+  "payment_method": "utang",
+  "customer_name": "Pak Udin",
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 3
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 5
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 10,
+  "time": "08:14:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 3
+   },
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 1
+   },
+   {
+    "product": "Gas Elpiji 3 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 10,
+  "time": "12:51:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 1
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 2
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 10,
+  "time": "14:16:00",
+  "payment_method": "utang",
+  "customer_name": "Kak Dewi",
+  "items": [
+   {
+    "product": "Gas Elpiji 3 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 10,
+  "time": "15:31:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Permen (per butir)",
+    "quantity": 2
+   },
+   {
+    "product": "Bawang Merah 1/4 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 10,
+  "time": "17:14:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 5
+   },
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 3
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 10,
+  "time": "17:55:00",
+  "payment_method": "utang",
+  "customer_name": "Bu Hj. Rosmini",
+  "items": [
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 3
+   },
+   {
+    "product": "Biskuit Marie",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "08:33:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Kecap Manis 500 ml",
+    "quantity": 3
+   },
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "09:01:00",
+  "payment_method": "utang",
+  "customer_name": "Daeng Ical",
+  "items": [
+   {
+    "product": "Wafer Cokelat",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "09:34:00",
+  "payment_method": "utang",
+  "customer_name": "Kak Dewi",
+  "items": [
+   {
+    "product": "Bawang Merah 1/4 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Keripik Singkong",
+    "quantity": 4
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "11:13:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 2
+   },
+   {
+    "product": "Penyedap Rasa Sachet",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "12:09:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 2
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 6
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "13:29:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 1
+   },
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 6
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "16:00:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Penyedap Rasa Sachet",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "19:12:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 9,
+  "time": "20:08:00",
+  "payment_method": "utang",
+  "customer_name": "Pak Udin",
+  "items": [
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 5
+   },
+   {
+    "product": "Garam Halus",
+    "quantity": 4
+   }
+  ]
+ },
+ {
+  "days_ago": 8,
+  "time": "07:20:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 1
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 8,
+  "time": "10:53:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Penyedap Rasa Sachet",
+    "quantity": 3
+   },
+   {
+    "product": "Biskuit Marie",
+    "quantity": 5
+   }
+  ]
+ },
+ {
+  "days_ago": 8,
+  "time": "14:35:00",
+  "payment_method": "utang",
+  "customer_name": "Bu Sari",
+  "items": [
+   {
+    "product": "Kecap Manis 500 ml",
+    "quantity": 2
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 5
+   }
+  ]
+ },
+ {
+  "days_ago": 8,
+  "time": "17:23:00",
+  "payment_method": "utang",
+  "customer_name": "Pak Anwar",
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 1
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Keripik Singkong",
+    "quantity": 6
+   }
+  ]
+ },
+ {
+  "days_ago": 8,
+  "time": "19:30:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 3
+   },
+   {
+    "product": "Pasta Gigi",
+    "quantity": 2
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 5
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 7,
+  "time": "09:12:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 3
+   },
+   {
+    "product": "Pasta Gigi",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 7,
+  "time": "11:02:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 1
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 1
+   },
+   {
+    "product": "Teh Celup isi 25",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 7,
+  "time": "14:28:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 3
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 1
+   },
+   {
+    "product": "Gas Elpiji 3 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 7,
+  "time": "16:08:00",
+  "payment_method": "utang",
+  "customer_name": "Pak Udin",
+  "items": [
+   {
+    "product": "Penyedap Rasa Sachet",
+    "quantity": 5
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 4
+   },
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 7,
+  "time": "16:54:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 6
+   },
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 1
+   },
+   {
+    "product": "Biskuit Marie",
+    "quantity": 3
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 7,
+  "time": "17:53:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Permen (per butir)",
+    "quantity": 4
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 7,
+  "time": "20:16:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 2
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "07:04:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 1
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "09:25:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 1
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "10:14:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 4
+   },
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 5
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 3
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "10:22:00",
+  "payment_method": "utang",
+  "customer_name": "Bu Hj. Rosmini",
+  "items": [
+   {
+    "product": "Pasta Gigi",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "11:38:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 4
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Keripik Singkong",
+    "quantity": 6
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "12:35:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 2
+   },
+   {
+    "product": "Beras Premium 5 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "12:51:00",
+  "payment_method": "utang",
+  "customer_name": "Bu Hj. Rosmini",
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 6
+   },
+   {
+    "product": "Teh Celup isi 25",
+    "quantity": 2
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "15:35:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 6,
+  "time": "19:56:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 5
+   },
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 6
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 5,
+  "time": "08:24:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Beras Premium 5 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 5,
+  "time": "14:58:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Permen (per butir)",
+    "quantity": 4
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Wafer Cokelat",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 5,
+  "time": "15:43:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 5,
+  "time": "17:33:00",
+  "payment_method": "utang",
+  "customer_name": "Pak Udin",
+  "items": [
+   {
+    "product": "Kecap Manis 500 ml",
+    "quantity": 3
+   },
+   {
+    "product": "Permen (per butir)",
+    "quantity": 5
+   },
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 5,
+  "time": "18:44:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Beras Premium 5 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 5
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   },
+   {
+    "product": "Wafer Cokelat",
+    "quantity": 4
+   }
+  ]
+ },
+ {
+  "days_ago": 5,
+  "time": "20:43:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Permen (per butir)",
+    "quantity": 5
+   },
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 4,
+  "time": "08:44:00",
+  "payment_method": "utang",
+  "customer_name": "Daeng Ical",
+  "items": [
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 4,
+  "time": "11:05:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 1
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Wafer Cokelat",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 4,
+  "time": "18:44:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 2
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 4,
+  "time": "20:32:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 3,
+  "time": "09:47:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 1
+   },
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 5
+   },
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 3,
+  "time": "10:31:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 1
+   },
+   {
+    "product": "Bawang Merah 1/4 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 3,
+  "time": "12:48:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Bawang Putih 1/4 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 3,
+  "time": "13:22:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 4
+   },
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 3
+   },
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   },
+   {
+    "product": "Keripik Singkong",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 3,
+  "time": "13:24:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 2
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 2
+   },
+   {
+    "product": "Wafer Cokelat",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 3,
+  "time": "13:32:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Bawang Putih 1/4 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 3,
+  "time": "19:17:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 4
+   }
+  ]
+ },
+ {
+  "days_ago": 2,
+  "time": "08:03:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Susu Kental Manis",
+    "quantity": 3
+   },
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 3
+   },
+   {
+    "product": "Bawang Merah 1/4 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 2,
+  "time": "11:30:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Permen (per butir)",
+    "quantity": 4
+   },
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 6
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 2,
+  "time": "12:15:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 2,
+  "time": "13:47:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Permen (per butir)",
+    "quantity": 4
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 2,
+  "time": "14:26:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 1
+   },
+   {
+    "product": "Permen (per butir)",
+    "quantity": 5
+   },
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 2
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 2,
+  "time": "19:28:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 5
+   },
+   {
+    "product": "Teh Kemasan Botol",
+    "quantity": 2
+   },
+   {
+    "product": "Bawang Merah 1/4 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 1,
+  "time": "07:00:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Biskuit Marie",
+    "quantity": 4
+   },
+   {
+    "product": "Kopi Sachet",
+    "quantity": 3
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Teh Celup isi 25",
+    "quantity": 5
+   }
+  ]
+ },
+ {
+  "days_ago": 1,
+  "time": "10:09:00",
+  "payment_method": "utang",
+  "customer_name": "Pak Udin",
+  "items": [
+   {
+    "product": "Mie Instan Kuah",
+    "quantity": 4
+   },
+   {
+    "product": "Deterjen Bubuk 800 g",
+    "quantity": 2
+   },
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Bawang Merah 1/4 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 1,
+  "time": "11:08:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   },
+   {
+    "product": "Garam Halus",
+    "quantity": 1
+   },
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 1,
+  "time": "15:33:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 3
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 1
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 1,
+  "time": "17:28:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 2
+   }
+  ]
+ },
+ {
+  "days_ago": 1,
+  "time": "18:41:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Sabun Mandi Batang",
+    "quantity": 6
+   }
+  ]
+ },
+ {
+  "days_ago": 1,
+  "time": "19:57:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Penyedap Rasa Sachet",
+    "quantity": 1
+   },
+   {
+    "product": "Bawang Putih 1/4 kg",
+    "quantity": 4
+   },
+   {
+    "product": "Beras Pulen 5 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 0,
+  "time": "07:26:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Bawang Putih 1/4 kg",
+    "quantity": 5
+   },
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 2
+   },
+   {
+    "product": "Tepung Terigu 1 kg",
+    "quantity": 3
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 0,
+  "time": "11:14:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Minyak Goreng 1 L",
+    "quantity": 3
+   },
+   {
+    "product": "Gula Pasir 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Sabun Cuci Piring 800 ml",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 0,
+  "time": "11:49:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   }
+  ]
+ },
+ {
+  "days_ago": 0,
+  "time": "13:12:00",
+  "payment_method": "utang",
+  "customer_name": "Bu Hj. Rosmini",
+  "items": [
+   {
+    "product": "Mie Instan Goreng",
+    "quantity": 4
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 2
+   },
+   {
+    "product": "Beras Premium 5 kg",
+    "quantity": 3
+   }
+  ]
+ },
+ {
+  "days_ago": 0,
+  "time": "16:31:00",
+  "payment_method": "tunai",
+  "customer_name": null,
+  "items": [
+   {
+    "product": "Air Mineral 600 ml",
+    "quantity": 3
+   },
+   {
+    "product": "Telur Ayam 1 kg",
+    "quantity": 1
+   }
+  ]
+ }
+]
