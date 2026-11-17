@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CheckoutRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Transaction;
 use App\Services\CheckoutService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\View\View;
@@ -20,6 +21,7 @@ class PosController extends Controller
             'name' => $p->name,
             'category_id' => $p->category_id,
             'price' => $p->sell_price,
+            'wholesale_price' => $p->wholesale_price,
             'stock' => $p->stock,
             'photo' => $p->photo_url,
             'low' => $p->is_low_stock,
@@ -43,9 +45,21 @@ class PosController extends Controller
 
         return response()->json([
             'message' => 'Transaksi tersimpan.',
+            'id' => $transaction->id,
             'code' => $transaction->code,
             'total' => $transaction->total,
             'method' => $transaction->method_label,
+            'stocks' => $stocks,
+            'cancel_url' => route('pos.cancel', $transaction, false),
+        ]);
+    }
+
+    public function cancel(Transaction $transaction, CheckoutService $checkout): JsonResponse
+    {
+        $stocks = $checkout->cancel($transaction);
+
+        return response()->json([
+            'message' => 'Transaksi dibatalkan.',
             'stocks' => $stocks,
         ]);
     }

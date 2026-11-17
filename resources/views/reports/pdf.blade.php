@@ -23,19 +23,30 @@
         }
         .toolbar {
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            gap: 12px;
             margin: 0 auto 16px;
             max-width: 1000px;
         }
-        .print-button {
+        .toolbar-button {
+            display: inline-flex;
+            align-items: center;
             padding: 10px 16px;
-            border: 0;
+            border: 1px solid transparent;
             border-radius: 8px;
-            background: #1b7f4b;
-            color: #fff;
             font: inherit;
             font-weight: 700;
             cursor: pointer;
+            text-decoration: none;
+        }
+        .cancel-button {
+            border-color: #e0e8e2;
+            background: #fff;
+            color: #33443a;
+        }
+        .print-button {
+            background: #1b7f4b;
+            color: #fff;
         }
         h1 { margin: 0; font-size: 24px; }
         .subtitle { margin-top: 4px; color: #5d6f64; }
@@ -80,7 +91,8 @@
 </head>
 <body>
     <div class="toolbar">
-        <button class="print-button" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+        <a class="toolbar-button cancel-button" href="{{ route('reports.index', request()->query()) }}">Batal / Kembali ke laporan</a>
+        <button class="toolbar-button print-button" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
     </div>
 
     <main class="sheet">

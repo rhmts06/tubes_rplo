@@ -55,6 +55,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/kasir', [PosController::class, 'index'])->name('pos.index');
     Route::post('/kasir/transaksi', [PosController::class, 'checkout'])->name('pos.checkout');
+    Route::post('/kasir/transaksi/{transaction}/batal', [PosController::class, 'cancel'])->name('pos.cancel');
 
     Route::resource('stok', ProductController::class)
         ->except('show')
@@ -64,7 +65,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/laporan/csv', [ReportController::class, 'export'])->name('reports.export');
     Route::get('/laporan/pdf', [ReportController::class, 'printPdf'])->name('reports.pdf');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
+    Route::patch('/laporan/transaksi/{transaction}/lunasi', [ReportController::class, 'settle'])->name('reports.settle');
 
-    Route::get('/profil-warung', [StoreProfileController::class, 'edit'])->name('store.edit');
+    Route::get('/profil-warung', [StoreProfileController::class, 'show'])->name('store.show');
+    Route::get('/profil-warung/edit', [StoreProfileController::class, 'edit'])->name('store.edit');
     Route::put('/profil-warung', [StoreProfileController::class, 'update'])->name('store.update');
 });

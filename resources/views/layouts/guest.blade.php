@@ -1,35 +1,83 @@
 @extends('layouts.base')
 
 @section('body')
-@if (request()->routeIs('login', 'register', 'verification.notice'))
-<div class="guest guest-login {{ request()->routeIs('register') ? 'guest-register' : '' }} {{ request()->routeIs('verification.notice') ? 'guest-verify' : '' }}">
-    <div class="guest-card">
-        <!-- SVG wave background inside card in WarungKu Dashboard Deep Green -->
-        <svg class="guest-wave-bg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-            <!-- Light translucent wedge -->
-            <path d="M 230 0 L 375 0 C 430 130 485 240 500 330 C 440 270 380 190 320 120 Z" fill="rgba(184, 217, 197, 0.2)" />
-            <!-- Main dashboard deep green wave -->
-            <path d="
-                M 0 0 
-                L 230 0 
-                C 290 80 340 180 380 260
-                C 430 360 520 430 512 505
-                C 502 555 480 582 445 600
-                L 0 600 
-                Z" 
-                fill="#0f3d26"
-            />
+@if (request()->routeIs('login', 'register', 'verification.notice', 'password.request', 'password.reset'))
+<div class="guest guest-login {{ request()->routeIs('register') ? 'guest-register' : '' }} {{ request()->routeIs('verification.notice') ? 'guest-verify' : '' }} {{ request()->routeIs('password.request', 'password.reset') ? 'guest-password' : '' }}">
+    <button type="button" class="theme-toggle-btn guest-theme-toggle" data-theme-toggle aria-label="Ubah ke Mode Dark" title="Ubah ke Mode Dark">
+        <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
-
-        <!-- Left Visual Side -->
+        <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span data-theme-label>Dark</span>
+    </button>
+    <div class="guest-card">
+        <!-- Left Brand & Information Side -->
         <aside class="guest-visual">
-            <div class="guest-welcome">{{ request()->routeIs('register') ? 'Register' : (request()->routeIs('verification.notice') ? 'Verify' : 'Welcome') }}</div>
+            <div class="guest-visual-pattern" aria-hidden="true"></div>
 
-            <div class="guest-illustration">
-                <img src="{{ asset('images/logo-white.png') }}" alt="Kasir Digital" class="guest-brand-logo">
+            <div class="guest-brand-header">
+                <div class="guest-logo-badge">
+                    <img src="{{ asset('images/logo-login.png') }}" alt="Logo WarungKu" class="guest-brand-logo">
+                </div>
+                <div class="guest-brand-title">
+                    <strong>WarungKu</strong>
+                    <span>Manajemen Digital UMKM</span>
+                </div>
             </div>
 
-            <div class="guest-subtext">Kasir Manajemen Digital</div>
+            <div class="guest-info-body">
+                <span class="guest-info-pill">Platform Kasir & Inventaris Warung</span>
+                <h1 class="guest-info-headline">Kelola Warung Lebih Mudah, Cepat, dan Terukur.</h1>
+                <p class="guest-info-desc">
+                    <strong>WarungKu</strong> adalah website manajemen digital terpadu yang membantu pemilik warung mengelola transaksi harian, memantau ketersediaan stok barang, hingga melihat rekap laporan keuntungan secara otomatis.
+                </p>
+
+                <div class="guest-feature-list">
+                    <div class="guest-feature-item">
+                        <div class="guest-feature-icon">
+                            <x-icon name="cart" :size="18" />
+                        </div>
+                        <div class="guest-feature-text">
+                            <strong>Kasir Digital (POS) Praktis</strong>
+                            <span>Layani pembelian tunai maupun pencatatan utang pelanggan dengan cepat.</span>
+                        </div>
+                    </div>
+
+                    <div class="guest-feature-item">
+                        <div class="guest-feature-icon">
+                            <x-icon name="box" :size="18" />
+                        </div>
+                        <div class="guest-feature-text">
+                            <strong>Kontrol Stok Otomatis</strong>
+                            <span>Pantau sisa barang secara real-time dengan peringatan stok menipis.</span>
+                        </div>
+                    </div>
+
+                    <div class="guest-feature-item">
+                        <div class="guest-feature-icon">
+                            <x-icon name="chart" :size="18" />
+                        </div>
+                        <div class="guest-feature-text">
+                            <strong>Laporan & Analisis Laba</strong>
+                            <span>Rekapitulasi omzet harian, mingguan, dan bulanan beserta laba kotor.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guest-visual-footer">
+                <span>&copy; {{ date('Y') }} WarungKu &bull; Sistem Manajemen Warung Digital</span>
+            </div>
         </aside>
 
         <!-- Right Form Side -->
@@ -42,7 +90,7 @@
 <div class="guest">
     <div class="guest-card">
         <a href="{{ route('login') }}" class="guest-logo">
-            <img src="{{ asset('images/logo.png') }}" alt="Kasir Digital">
+            <img src="{{ asset('images/logo.png') }}" alt="Manajemen Digital">
         </a>
         <div class="panel">
             @yield('content')

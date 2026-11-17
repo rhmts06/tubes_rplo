@@ -2,72 +2,153 @@
 @section('title', 'Dashboard')
 
 @section('content')
-<div class="page-head">
-    <div>
-        <h1>Halo, {{ auth()->user()->name }}</h1>
-        <p>{{ now()->translatedFormat('l, j F Y') }}</p>
-    </div>
-</div>
-
-<div class="dash-top">
-    <section class="today" aria-labelledby="today-label">
-        <div>
-            <div class="label" id="today-label">Penjualan hari ini</div>
-            <div class="amount num">@rupiah($todaySales)</div>
-            <div class="delta">
-                @if (is_null($change))
-                    @if ($todaySales > 0) Kemarin belum ada penjualan. @else Belum ada penjualan hari ini. @endif
-                @elseif ($change > 0)
-                    <b>Naik {{ $change }}%</b> dari kemarin (@rupiah($yesterdaySales))
-                @elseif ($change < 0)
-                    <b>Turun {{ abs($change) }}%</b> dari kemarin (@rupiah($yesterdaySales))
+<div class="page-dashboard">
+    <section class="dashboard-hero">
+        <div class="dashboard-hero-copy">
+            <span class="dashboard-eyebrow">Ringkasan hari ini</span>
+            <h2>Selamat datang, {{ auth()->user()->name }}.</h2>
+            <p>
+                @if ($lowStock->isEmpty())
+                    Warung berjalan baik. Semua stok produk masih aman.
                 @else
-                    Sama dengan kemarin (@rupiah($yesterdaySales))
+                    Ada {{ $lowStock->count() }} produk yang perlu segera ditambah stoknya.
                 @endif
+            </p>
+            <a class="btn dashboard-hero-action" href="{{ route('pos.index') }}">
+                Mulai transaksi <x-icon name="chevron-right" :size="18" />
+            </a>
+        </div>
+        <div class="dashboard-hero-mark" aria-hidden="true">
+            <img src="{{ asset('images/warungku-store-icon.png') }}" alt="" class="dashboard-hero-logo">
+        </div>
+    </section>
+
+    <section class="mobile-store-card" aria-label="Informasi warung">
+        <div class="mobile-store-head">
+            <span class="mobile-store-icon">
+                <x-icon name="store" :size="18" />
+            </span>
+            <div class="mobile-store-title">
+                <strong>{{ auth()->user()->store_name }}</strong>
+                <span>Dikelola oleh {{ auth()->user()->name }}</span>
+            </div>
+            <div class="mobile-store-actions">
+                <a href="{{ route('store.show') }}" class="mobile-store-btn" title="Detail informasi warung">
+                    Detail
+                </a>
+                <a href="{{ route('store.edit') }}" class="mobile-store-btn primary" title="Edit informasi warung">
+                    <x-icon name="edit" :size="13" />
+                    <span>Edit</span>
+                </a>
             </div>
         </div>
-        <div class="today-foot">
-            <span class="delta">{{ $todayCount }} transaksi hari ini</span>
-            <a class="btn btn-primary" href="{{ route('pos.index') }}"><x-icon name="cart" :size="18" /> Mulai transaksi</a>
+        <div class="mobile-store-meta">
+            <div class="mobile-store-meta-item">
+                <x-icon name="map-pin" :size="13" />
+                <span>{{ auth()->user()->store_address ?: 'Alamat belum diisi' }}</span>
+            </div>
+            <div class="mobile-store-meta-item">
+                <x-icon name="phone" :size="13" />
+                <span>{{ auth()->user()->store_phone ?: 'No. HP belum diisi' }}</span>
+            </div>
         </div>
     </section>
 
-    <section class="panel" aria-labelledby="week-title">
-        <div class="panel-head"><h2 id="week-title">Penjualan 7 hari terakhir</h2></div>
-        <div class="bars" role="img" aria-label="Grafik penjualan 7 hari terakhir">
-            @foreach ($week as $day)
-                <div class="bar {{ $day['is_today'] ? 'is-today' : '' }}" title="@rupiah($day['total'])">
-                    <div class="col" style="height: {{ max(3, round($day['total'] / $weekMax * 100)) }}%"></div>
-                    <span>{{ $day['label'] }}</span>
+    <section class="dashboard-stats" aria-label="Statistik hari ini">
+        <article class="dashboard-stat">
+            <span class="stat-icon sales"><x-icon name="chart" :size="19" /></span>
+            <span class="label">Penjualan hari ini</span>
+            <strong class="value num">@rupiah($todaySales)</strong>
+            <span class="stat-note">
+                @if (is_null($change))
+                    {{ $todaySales > 0 ? 'Kemarin belum ada penjualan' : 'Belum ada penjualan hari ini' }}
+                @elseif ($change > 0)
+                    Naik {{ $change }}% dari kemarin
+                @elseif ($change < 0)
+                    Turun {{ abs($change) }}% dari kemarin
+                @else
+                    Sama dengan kemarin
+                @endif
+            </span>
+        </article>
+        <article class="dashboard-stat">
+            <span class="stat-icon transactions"><x-icon name="cart" :size="19" /></span>
+            <span class="label">Transaksi hari ini</span>
+            <strong class="value num">{{ number_format($todayCount, 0, ',', '.') }}</strong>
+            <span class="stat-note">
+                Rata-rata @rupiah($todayCount > 0 ? (int) round($todaySales / $todayCount) : 0) per transaksi
+            </span>
+        </article>
+        <article class="dashboard-stat">
+            <span class="stat-icon stock"><x-icon name="box" :size="19" /></span>
+            <span class="label">Stok menipis</span>
+            <strong class="value num">{{ number_format($lowStock->count(), 0, ',', '.') }} produk</strong>
+            <span class="stat-note">{{ $lowStock->isEmpty() ? 'Semua stok masih aman' : 'Perlu segera ditambah' }}</span>
+        </article>
+    </section>
+
+    <div class="dashboard-grid">
+        <section class="panel dashboard-week" aria-labelledby="week-title">
+            <div class="panel-head">
+                <div>
+                    <h2 id="week-title">Penjualan mingguan</h2>
+                    <p class="panel-caption">7 hari terakhir</p>
                 </div>
-            @endforeach
-        </div>
-    </section>
-</div>
+                @if (! is_null($change))
+                    <span class="week-change {{ $change < 0 ? 'negative' : '' }}">
+                        {{ $change > 0 ? '+' : '' }}{{ $change }}%
+                    </span>
+                @endif
+            </div>
+            <div class="bars" role="img" aria-label="Grafik penjualan 7 hari terakhir">
+                @foreach ($week as $day)
+                    <div class="bar {{ $day['is_today'] ? 'is-today' : '' }}" title="@rupiah($day['total'])">
+                        <div class="bar-track">
+                            <small class="bar-val num">
+                                @if ($day['total'] >= 1000000)
+                                    {{ number_format($day['total'] / 1000000, 1, ',', '.') }}jt
+                                @elseif ($day['total'] >= 1000)
+                                    {{ round($day['total'] / 1000) }}rb
+                                @else
+                                    {{ $day['total'] }}
+                                @endif
+                            </small>
+                            <div class="col" style="height: {{ max(4, round($day['total'] / $weekMax * 100)) }}%"></div>
+                        </div>
+                        <span>{{ $day['label'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </section>
 
-<section class="panel" style="margin-top:16px" aria-labelledby="low-title">
-    <div class="panel-head">
-        <h2 id="low-title">Stok menipis @if($lowStock->count())<span class="badge low">{{ $lowStock->count() }} produk</span>@endif</h2>
-        <a href="{{ route('products.index', ['low' => 1]) }}">Lihat di stok</a>
+        <section class="panel dashboard-low-stock" aria-labelledby="low-title">
+            <div class="panel-head">
+                <div>
+                    <h2 id="low-title">Stok perlu perhatian</h2>
+                    <p class="panel-caption">Segera lakukan restok</p>
+                </div>
+                <a href="{{ route('products.index', ['low' => 1]) }}">Lihat semua</a>
+            </div>
+
+            @if ($lowStock->isEmpty())
+                <div class="empty"><strong>Semua stok masih aman.</strong>Produk yang hampir habis akan muncul di sini.</div>
+            @else
+                <ul class="low-list">
+                    @foreach ($lowStock as $product)
+                        <li>
+                            <div>
+                                <strong>{{ $product->name }}</strong>
+                                <div class="meta">{{ $product->category->name }} · batas {{ $product->min_stock }}</div>
+                            </div>
+                            <div class="low-stock-actions">
+                                <span class="badge {{ $product->stock === 0 ? 'out' : 'low' }}">{{ $product->stock === 0 ? 'Habis' : 'Sisa '.$product->stock }}</span>
+                                <a class="btn btn-ghost btn-sm" href="{{ route('products.edit', $product) }}">Tambah stok</a>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
     </div>
-
-    @if ($lowStock->isEmpty())
-        <div class="empty"><strong>Semua stok masih aman.</strong>Produk yang hampir habis akan muncul di sini.</div>
-    @else
-        <ul class="low-list">
-            @foreach ($lowStock as $product)
-                <li>
-                    <div>
-                        <strong>{{ $product->name }}</strong>
-                        <div class="meta">{{ $product->category->name }} · batas {{ $product->min_stock }}</div>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px">
-                        <span class="badge {{ $product->stock === 0 ? 'out' : 'low' }}">{{ $product->stock === 0 ? 'Habis' : 'Sisa '.$product->stock }}</span>
-                        <a class="btn btn-ghost btn-sm" href="{{ route('products.edit', $product) }}">Tambah stok</a>
-                    </div>
-                </li>
-            @endforeach
-        </ul>
-    @endif
-</section>
+</div>
 @endsection

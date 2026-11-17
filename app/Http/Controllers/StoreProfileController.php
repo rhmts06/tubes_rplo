@@ -8,6 +8,15 @@ use Illuminate\View\View;
 
 class StoreProfileController extends Controller
 {
+    public function show(Request $request): View
+    {
+        $user = $request->user() ?: auth()->user();
+
+        return view('store.show', [
+            'user' => $user,
+        ]);
+    }
+
     public function edit(Request $request): View
     {
         $user = $request->user() ?: auth()->user();
@@ -34,6 +43,6 @@ class StoreProfileController extends Controller
         $user = $request->user() ?: auth()->user();
         $user->update($validated);
 
-        return redirect()->route('store.edit')->with('success', 'Informasi warung berhasil diperbarui.');
+        return redirect()->route('store.show')->with('success', 'Informasi warung berhasil diperbarui.');
     }
 }

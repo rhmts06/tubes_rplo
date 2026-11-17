@@ -2,21 +2,21 @@
 @section('title', 'Kasir')
 
 @section('content')
-<div class="page-head">
-    <div>
-        <h1>Kasir</h1>
-        <p>Pilih produk, atur jumlah, lalu simpan transaksi.</p>
-    </div>
-</div>
-
+<div class="page-pos">
 <div class="pos" id="pos" data-checkout-url="{{ route('pos.checkout') }}">
     {{-- Katalog --}}
     <section class="pos-catalog" aria-label="Katalog produk">
-        <div class="pos-tools">
+        <div class="catalog-head">
+            <div>
+                <h2>Pilih produk</h2>
+                <p>{{ count($products) }} produk tersedia</p>
+            </div>
             <div class="search">
                 <x-icon name="search" :size="18" />
-                <input class="input" type="search" id="pos-search" placeholder="Cari produk" aria-label="Cari produk" autocomplete="off">
+                <input class="input" type="search" id="pos-search" placeholder="Cari nama produk..." aria-label="Cari produk" autocomplete="off">
             </div>
+        </div>
+        <div class="pos-tools">
             <div class="chips" id="pos-chips" role="group" aria-label="Filter kategori">
                 <button type="button" class="chip" data-category="all" aria-pressed="true">Semua</button>
                 @foreach ($categories as $category)
@@ -50,6 +50,7 @@
                 <div class="segment" role="group" aria-label="Metode pembayaran">
                     <button type="button" data-method="tunai" aria-pressed="true">Tunai</button>
                     <button type="button" data-method="utang" aria-pressed="false">Utang</button>
+                    <button type="button" data-method="qris" aria-pressed="false">QRIS</button>
                 </div>
             </div>
             <div id="customer-wrap" hidden>
@@ -66,19 +67,18 @@
     </aside>
 
     {{-- Bilah ringkas di mobile --}}
-    <button type="button" class="cart-bar" id="cart-bar" hidden>
-        <span class="c" id="cart-bar-count">0 item</span>
+    <button type="button" class="cart-bar" id="cart-bar">
+        <span class="c" id="cart-bar-count">Keranjang kosong</span>
         <span class="t num" id="cart-bar-total">Rp 0</span>
-        <span class="c">Lihat keranjang</span>
+        <span class="c" id="cart-bar-action">Buka keranjang</span>
     </button>
     <div class="backdrop" id="cart-backdrop"></div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script type="application/json" id="pos-data">@json($products)</script>
+</div>
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/pos.js') }}" defer></script>
+    <script src="{{ asset('js/pos.js') }}?v={{ filemtime(public_path('js/pos.js')) }}" defer></script>
 @endpush

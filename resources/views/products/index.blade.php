@@ -1,10 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Stok')
+@section('title', 'Stok Barang')
 
 @section('content')
+<div class="page-stock">
 <div class="page-head">
     <div>
-        <h1>Manajemen stok</h1>
+        <h1>Kelola stok barang</h1>
         <p>Pantau jumlah barang, harga, dan potensi keuntungan.</p>
     </div>
     <a class="btn btn-primary" href="{{ route('products.create') }}"><x-icon name="plus" :size="18" /> Tambah produk</a>
@@ -44,7 +45,8 @@
                     <th>Produk</th>
                     <th class="r">Stok</th>
                     <th class="r">Harga modal</th>
-                    <th class="r">Harga jual</th>
+                    <th class="r">Harga satuan</th>
+                    <th class="r">Harga grosir</th>
                     <th class="r">Untung/unit</th>
                     <th class="r">Potensi untung</th>
                     <th></th>
@@ -68,9 +70,26 @@
                                 @elseif ($product->is_low_stock) <span class="badge low">Menipis</span> @endif
                             </span>
                         </td>
-                        <td class="r num" data-label="Harga modal">@rupiah($product->cost_price)</td>
-                        <td class="r num" data-label="Harga jual">@rupiah($product->sell_price)</td>
-                        <td class="r num" data-label="Untung/unit">@rupiah($product->profit_per_unit)</td>
+                        <td class="r num" data-label="Harga modal">
+                            <div>@rupiah($product->cost_price)</div>
+                            @if (! is_null($product->wholesale_cost_price))
+                                <small class="muted" style="display:block;font-size:.73rem">Grosir: @rupiah($product->wholesale_cost_price)</small>
+                            @endif
+                        </td>
+                        <td class="r num" data-label="Harga satuan">@rupiah($product->sell_price)</td>
+                        <td class="r num" data-label="Harga grosir">
+                            @if (! is_null($product->wholesale_price))
+                                @rupiah($product->wholesale_price)
+                            @else
+                                <span class="muted">—</span>
+                            @endif
+                        </td>
+                        <td class="r num" data-label="Untung/unit">
+                            <div>@rupiah($product->profit_per_unit)</div>
+                            @if (! is_null($product->wholesale_profit))
+                                <small class="muted" style="display:block;font-size:.73rem">Grosir: @rupiah($product->wholesale_profit)</small>
+                            @endif
+                        </td>
                         <td class="r num" data-label="Potensi untung"><strong>@rupiah($product->potential_profit)</strong></td>
                         <td class="act">
                             <div class="actions">
@@ -87,4 +106,5 @@
         </table>
     @endif
 </div>
+ </div>
 @endsection

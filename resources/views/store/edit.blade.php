@@ -64,7 +64,7 @@
         <button class="btn btn-primary" type="submit">
             Simpan Perubahan
         </button>
-        <a class="btn btn-ghost" href="{{ route('dashboard') }}">Batal</a>
+        <a class="btn btn-ghost" href="{{ route('store.show') }}">Batal</a>
     </div>
 </form>
 @endsection

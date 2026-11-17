@@ -10,10 +10,12 @@ class Transaction extends Model
 {
     public const CASH = 'tunai';
     public const DEBT = 'utang';
+    public const QRIS = 'qris';
 
     public const METHODS = [
         self::CASH => 'Tunai',
         self::DEBT => 'Utang',
+        self::QRIS => 'QRIS',
     ];
 
     protected $fillable = [

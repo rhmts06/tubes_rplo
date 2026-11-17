@@ -1,7 +1,8 @@
 @extends('layouts.app')
-@section('title', 'Laporan')
+@section('title', 'Laporan Penjualan')
 
 @section('content')
+<div class="page-reports">
 <div class="page-head">
     <div>
         <h1>Laporan transaksi</h1>
@@ -45,10 +46,11 @@
     {{ $from->isSameDay($to) ? $from->translatedFormat('j F Y') : $from->translatedFormat('j F Y').' – '.$to->translatedFormat('j F Y') }}
 </p>
 
-<div class="stats" style="--cols:4">
+<div class="stats" style="--cols:5">
     <div><div class="label">Total penjualan</div><div class="value num green">@rupiah($summary['total'])</div></div>
     <div><div class="label">Pendapatan tunai</div><div class="value num">@rupiah($summary['cash'])</div></div>
     <div><div class="label">Pendapatan utang</div><div class="value num" style="color:var(--amber)">@rupiah($summary['debt'])</div></div>
+    <div><div class="label">Pendapatan QRIS</div><div class="value num">@rupiah($summary['qris'])</div></div>
     <div><div class="label">Laba kotor</div><div class="value num">@rupiah($summary['profit'])</div></div>
 </div>
 
@@ -78,6 +80,12 @@
                aria-selected="{{ $method === 'utang' ? 'true' : 'false' }}">
                 Utang <span class="trx-filter-count">{{ $methodCounts['utang'] }}</span>
             </a>
+            <a href="{{ route('reports.index', array_merge($cleanQuery, ['metode' => 'qris'])) }}"
+               class="trx-filter-item {{ $method === 'qris' ? 'active' : '' }}"
+               role="tab"
+               aria-selected="{{ $method === 'qris' ? 'true' : 'false' }}">
+                QRIS <span class="trx-filter-count">{{ $methodCounts['qris'] }}</span>
+            </a>
         </div>
     </div>
 
@@ -91,8 +99,92 @@
                 <div class="amt num">@rupiah($trx->total)</div>
                 <div class="tag">
                     <span class="badge {{ $trx->payment_method === 'utang' ? 'debt' : '' }}">{{ $trx->method_label }}</span>
-                    @if ($trx->customer_name)<span class="muted">{{ $trx->customer_name }}</span>@endif
+                    @if ($trx->payment_method === 'utang')
+                        <div class="trx-customer-inline-wrap" onclick="event.stopPropagation()">
+                            <span class="trx-customer-display">
+                                @if ($trx->customer_name)
+                                    <strong class="trx-customer-name">{{ $trx->customer_name }}</strong>
+                                @else
+                                    <span class="trx-customer-empty">Tanpa nama</span>
+                                @endif
+                                <button type="button"
+                                        class="trx-edit-customer-trigger"
+                                        onclick="const display = this.closest('.trx-customer-display'); const form = display.nextElementSibling; display.hidden = true; form.hidden = false; form.querySelector('input').focus();"
+                                        title="{{ $trx->customer_name ? 'Edit nama pengutang' : 'Tambah nama pengutang' }}">
+                                    <x-icon name="edit" :size="12" />
+                                    <span>{{ $trx->customer_name ? 'Edit nama' : 'Isi nama' }}</span>
+                                </button>
+                            </span>
+                            <form method="POST" action="{{ route('reports.settle', $trx) }}" class="trx-edit-customer-inline" hidden>
+                                @csrf
+                                @method('PATCH')
+                                <input type="text"
+                                       name="customer_name"
+                                       value="{{ $trx->customer_name }}"
+                                       placeholder="Nama pengutang..."
+                                       maxlength="100"
+                                       class="trx-customer-input"
+                                       aria-label="Nama pengutang">
+                                <button type="submit" class="trx-settle-btn tunai">Simpan</button>
+                                <button type="button"
+                                        class="trx-edit-method-cancel"
+                                        onclick="const form = this.closest('.trx-edit-customer-inline'); form.hidden = true; form.previousElementSibling.hidden = false;">
+                                    Batal
+                                </button>
+                            </form>
+                        </div>
+                    @elseif ($trx->customer_name)
+                        <span class="muted">{{ $trx->customer_name }}</span>
+                    @endif
                     <span class="muted">{{ $trx->items->sum('quantity') }} barang</span>
+
+                    @if ($trx->payment_method === 'utang')
+                        <form method="POST" action="{{ route('reports.settle', $trx) }}" class="trx-settle-inline" onclick="event.stopPropagation()">
+                            @csrf
+                            @method('PATCH')
+                            <span class="trx-settle-label">Tandai Lunas:</span>
+                            <button type="submit" name="payment_method" value="tunai" class="trx-settle-btn tunai" title="Lunasi utang dengan Tunai">
+                                Tunai
+                            </button>
+                            <button type="submit" name="payment_method" value="qris" class="trx-settle-btn qris" title="Lunasi utang dengan QRIS">
+                                QRIS
+                            </button>
+                        </form>
+                    @else
+                        <div class="trx-settle-inline" onclick="event.stopPropagation()">
+                            <button type="button"
+                                    class="trx-edit-method-trigger"
+                                    onclick="const form = this.nextElementSibling; form.hidden = !form.hidden; this.hidden = true;"
+                                    title="Edit metode pembayaran">
+                                <x-icon name="edit" :size="13" />
+                                <span>Edit metode</span>
+                            </button>
+                            <form method="POST" action="{{ route('reports.settle', $trx) }}" class="trx-edit-method-inline" hidden>
+                                @csrf
+                                @method('PATCH')
+                                <span class="trx-settle-label">Ubah ke:</span>
+                                @if ($trx->payment_method !== 'tunai')
+                                    <button type="submit" name="payment_method" value="tunai" class="trx-settle-btn tunai" title="Ubah menjadi Tunai">
+                                        Tunai
+                                    </button>
+                                @endif
+                                @if ($trx->payment_method !== 'qris')
+                                    <button type="submit" name="payment_method" value="qris" class="trx-settle-btn qris" title="Ubah menjadi QRIS">
+                                        QRIS
+                                    </button>
+                                @endif
+                                <button type="submit" name="payment_method" value="utang" class="trx-settle-btn debt" title="Ubah menjadi Utang">
+                                    Utang
+                                </button>
+                                <button type="button"
+                                        class="trx-edit-method-cancel"
+                                        onclick="const wrap = this.closest('.trx-edit-method-inline'); wrap.hidden = true; wrap.previousElementSibling.hidden = false;"
+                                        title="Batal">
+                                    Batal
+                                </button>
+                            </form>
+                        </div>
+                    @endif
                 </div>
             </summary>
             <div class="trx-items">
@@ -105,11 +197,77 @@
                         </tr>
                     @endforeach
                 </table>
+
+                @if ($trx->payment_method === 'utang')
+                    <div class="trx-settle-card trx-debt-manage-card">
+                        <div class="trx-debt-customer-row">
+                            <div class="trx-settle-info">
+                                <strong>Nama Pelanggan yang Mengutang</strong>
+                                <span>{{ $trx->customer_name ? 'Ubah nama jika terjadi kesalahan input:' : 'Belum ada nama pengutang. Masukkan nama pelanggan di bawah:' }}</span>
+                            </div>
+                            <form method="POST" action="{{ route('reports.settle', $trx) }}" class="trx-customer-detail-form">
+                                @csrf
+                                @method('PATCH')
+                                <input type="text"
+                                       name="customer_name"
+                                       value="{{ $trx->customer_name }}"
+                                       placeholder="Contoh: Bu Sari"
+                                       maxlength="100"
+                                       class="input trx-customer-detail-input"
+                                       aria-label="Nama pelanggan yang mengutang">
+                                <button type="submit" class="btn btn-sm btn-ghost trx-btn-save-name">
+                                    Simpan Nama
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="trx-debt-settle-row">
+                            <div class="trx-settle-info">
+                                <strong>Pelunasan Transaksi Utang</strong>
+                                <span>Pilih metode pembayaran di bawah jika utang {{ $trx->customer_name ? 'pelanggan ' . $trx->customer_name : 'ini' }} sudah lunas:</span>
+                            </div>
+                            <form method="POST" action="{{ route('reports.settle', $trx) }}" class="trx-settle-actions">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" name="payment_method" value="tunai" class="btn btn-sm btn-primary">
+                                    Lunas via Tunai
+                                </button>
+                                <button type="submit" name="payment_method" value="qris" class="btn btn-sm btn-ghost trx-btn-qris">
+                                    Lunas via QRIS
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <div class="trx-settle-card trx-method-edit-card">
+                        <div class="trx-settle-info">
+                            <strong>Edit Metode Pembayaran</strong>
+                            <span>Metode saat ini: <b>{{ $trx->method_label }}</b>. Pilih metode pembayaran baru jika terjadi kesalahan input:</span>
+                        </div>
+                        <form method="POST" action="{{ route('reports.settle', $trx) }}" class="trx-settle-actions">
+                            @csrf
+                            @method('PATCH')
+                            @if ($trx->payment_method !== 'tunai')
+                                <button type="submit" name="payment_method" value="tunai" class="btn btn-sm btn-primary">
+                                    Ubah ke Tunai
+                                </button>
+                            @endif
+                            @if ($trx->payment_method !== 'qris')
+                                <button type="submit" name="payment_method" value="qris" class="btn btn-sm btn-ghost trx-btn-qris">
+                                    Ubah ke QRIS
+                                </button>
+                            @endif
+                            <button type="submit" name="payment_method" value="utang" class="btn btn-sm btn-ghost trx-btn-debt">
+                                Ubah ke Utang
+                            </button>
+                        </form>
+                    </div>
+                @endif
             </div>
         </details>
     @empty
         <div class="empty">
-            <strong>Belum ada transaksi {{ $method === 'all' ? '' : ($method === 'utang' ? 'utang' : 'tunai') }} pada periode ini.</strong>
+            <strong>Belum ada transaksi {{ $method === 'all' ? '' : strtolower(\App\Models\Transaction::METHODS[$method]) }} pada periode ini.</strong>
             Transaksi yang disimpan dari <a href="{{ route('pos.index') }}">halaman kasir</a> akan tampil di sini.
         </div>
     @endforelse
@@ -117,4 +275,5 @@
     {{ $transactions->links('pagination.warungku') }}
     <div style="height:12px"></div>
 </section>
+</div>
 @endsection

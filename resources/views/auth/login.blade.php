@@ -3,7 +3,12 @@
 
 @section('content')
     <div class="login-header">
-        <h2>LOGIN</h2>
+        <div class="login-logo-mark">
+            <img src="{{ asset('images/logo-login.png') }}" alt="Logo WarungKu">
+        </div>
+        <span class="login-eyebrow">Selamat Datang Kembali</span>
+        <h2>Masuk ke WarungKu</h2>
+        <p>Masukkan akun Anda untuk mengakses dashboard kasir, stok barang, dan laporan penjualan warung.</p>
     </div>
 
     @if (isset($errors) && $errors->any())
@@ -12,9 +17,9 @@
         </div>
     @endif
 
-    @if (session('status'))
+    @if (session('status') || session('success'))
         <div class="login-alert login-alert-success">
-            {{ session('status') }}
+            {{ session('status') ?? session('success') }}
         </div>
     @endif
 
@@ -22,7 +27,7 @@
         @csrf
         
         <div class="login-field">
-            <label for="email" class="login-label">Username</label>
+            <label for="email" class="login-label">Email atau Username</label>
             <div class="login-input-wrap">
                 <input
                     id="email"
@@ -30,6 +35,7 @@
                     type="text"
                     value="{{ old('email') }}"
                     autocomplete="username"
+                    placeholder="Masukkan email atau username"
                     class="login-input @error('email') is-invalid @enderror"
                     autofocus
                     required
@@ -43,13 +49,14 @@
         </div>
 
         <div class="login-field">
-            <label for="password" class="login-label">password</label>
+            <label for="password" class="login-label">Password</label>
             <div class="login-input-wrap">
                 <input
                     id="password"
                     name="password"
                     type="password"
                     autocomplete="current-password"
+                    placeholder="Masukkan password Anda"
                     class="login-input @error('password') is-invalid @enderror"
                     required
                 >
@@ -64,17 +71,22 @@
             </div>
         </div>
 
-        <div class="login-forgot-wrap">
+        <div class="login-options-row">
+            <label class="login-remember">
+                <input type="checkbox" name="remember" value="1" checked>
+                <span>Ingat saya</span>
+            </label>
             <a href="{{ route('password.request') }}" class="login-forgot-link">Lupa password?</a>
         </div>
 
-        <input type="hidden" name="remember" value="1">
-
-        <button type="submit" class="login-submit">LOGIN</button>
+        <button type="submit" class="login-submit">
+            <span>Masuk Sekarang</span>
+            <x-icon name="chevron-right" :size="18" />
+        </button>
 
         @if (config('warungku.allow_registration'))
             <div class="login-foot">
-                Belum punya akun? <a href="{{ route('register') }}">Buat akun.</a>
+                Belum punya akun warung? <a href="{{ route('register') }}">Buat akun.</a>
             </div>
         @endif
     </form>

@@ -13,6 +13,11 @@ class StoreProductRequest extends FormRequest
 
     public function rules(): array
     {
+        $wholesalePriceRules = ['nullable', 'integer', 'min:0', 'max:100000000'];
+        if ($this->filled('wholesale_cost_price')) {
+            $wholesalePriceRules[] = 'gte:wholesale_cost_price';
+        }
+
         return [
             'name' => ['required', 'string', 'max:120'],
             'category_id' => ['required_without:new_category', 'nullable', 'exists:categories,id'],
@@ -21,7 +26,13 @@ class StoreProductRequest extends FormRequest
             'min_stock' => ['required', 'integer', 'min:0', 'max:1000000'],
             'cost_price' => ['required', 'integer', 'min:0', 'max:100000000'],
             'sell_price' => ['required', 'integer', 'min:0', 'max:100000000', 'gte:cost_price'],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'wholesale_cost_price' => ['nullable', 'integer', 'min:0', 'max:100000000'],
+            'wholesale_price' => $wholesalePriceRules,
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'cropped_photo' => ['nullable', 'string'],
+            'crop_zoom' => ['nullable', 'numeric'],
+            'crop_x' => ['nullable', 'numeric'],
+            'crop_y' => ['nullable', 'numeric'],
         ];
     }
 
@@ -33,8 +44,10 @@ class StoreProductRequest extends FormRequest
             'new_category' => 'kategori baru',
             'stock' => 'stok',
             'min_stock' => 'batas stok menipis',
-            'cost_price' => 'harga modal',
-            'sell_price' => 'harga jual',
+            'cost_price' => 'harga modal satuan',
+            'sell_price' => 'harga jual satuan',
+            'wholesale_cost_price' => 'harga modal grosir',
+            'wholesale_price' => 'harga jual grosir',
             'photo' => 'foto',
         ];
     }
@@ -42,7 +55,8 @@ class StoreProductRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'sell_price.gte' => 'Harga jual tidak boleh lebih rendah dari harga modal.',
+            'sell_price.gte' => 'Harga jual satuan tidak boleh lebih rendah dari harga modal satuan.',
+            'wholesale_price.gte' => 'Harga jual grosir tidak boleh lebih rendah dari harga modal grosir.',
             'category_id.required_without' => 'Pilih kategori atau isi kategori baru.',
         ];
     }

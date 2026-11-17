@@ -21,9 +21,11 @@ class CheckoutService
         return DB::transaction(function () use ($user, $items, $paymentMethod, $customerName) {
             // Gabungkan jika produk yang sama muncul dua kali.
             $wanted = [];
+            $wantedTypes = [];
             foreach ($items as $item) {
                 $id = (int) $item['product_id'];
                 $wanted[$id] = ($wanted[$id] ?? 0) + (int) $item['quantity'];
+                $wantedTypes[$id] = ($item['price_type'] ?? 'satuan') === 'grosir' ? 'grosir' : 'satuan';
             }
 
             $products = Product::whereIn('id', array_keys($wanted))
@@ -50,16 +52,21 @@ class CheckoutService
                     ]);
                 }
 
-                $subtotal = $product->sell_price * $qty;
+                $isWholesale = ($wantedTypes[$productId] ?? 'satuan') === 'grosir' && ! is_null($product->wholesale_price);
+                $unitPrice = $isWholesale ? (int) $product->wholesale_price : (int) $product->sell_price;
+                $unitCost = $isWholesale
+                    ? (int) (! is_null($product->wholesale_cost_price) ? $product->wholesale_cost_price : $product->cost_price)
+                    : (int) $product->cost_price;
+                $subtotal = $unitPrice * $qty;
                 $total += $subtotal;
-                $totalCost += $product->cost_price * $qty;
+                $totalCost += $unitCost * $qty;
 
                 $lines[] = [
                     'product_id' => $product->id,
-                    'product_name' => $product->name,
+                    'product_name' => $isWholesale ? "{$product->name} (Grosir)" : $product->name,
                     'quantity' => $qty,
-                    'price' => $product->sell_price,
-                    'cost_price' => $product->cost_price,
+                    'price' => $unitPrice,
+                    'cost_price' => $unitCost,
                     'subtotal' => $subtotal,
                 ];
             }
@@ -83,11 +90,45 @@ class CheckoutService
         });
     }
 
+    /**
+     * Membatalkan transaksi yang baru disimpan dan mengembalikan stok produk.
+     *
+     * @return array<int, int> Peta product_id => stock terbaru
+     */
+    public function cancel(Transaction $transaction): array
+    {
+        return DB::transaction(function () use ($transaction) {
+            $transaction->loadMissing('items');
+            $productIds = $transaction->items->pluck('product_id')->unique()->values()->all();
+
+            $products = Product::whereIn('id', $productIds)
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            foreach ($transaction->items as $item) {
+                if ($product = $products->get($item->product_id)) {
+                    $product->increment('stock', $item->quantity);
+                }
+            }
+
+            $transaction->items()->delete();
+            $transaction->delete();
+
+            return Product::whereIn('id', $productIds)
+                ->pluck('stock', 'id')
+                ->all();
+        });
+    }
+
     private function nextCode(): string
     {
         $prefix = 'TRX-'.now()->format('ymd').'-';
-        $countToday = Transaction::where('code', 'like', $prefix.'%')->count();
+        $lastCode = Transaction::where('code', 'like', $prefix.'%')
+            ->orderByDesc('code')
+            ->value('code');
+        $lastNum = $lastCode ? (int) substr($lastCode, strlen($prefix)) : 0;
 
-        return $prefix.str_pad((string) ($countToday + 1), 4, '0', STR_PAD_LEFT);
+        return $prefix.str_pad((string) ($lastNum + 1), 4, '0', STR_PAD_LEFT);
     }
 }

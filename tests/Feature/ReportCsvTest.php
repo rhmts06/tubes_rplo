@@ -134,6 +134,8 @@ class ReportCsvTest extends TestCase
             ->assertOk()
             ->assertViewIs('reports.pdf')
             ->assertSee('Cetak / Simpan PDF')
+            ->assertSee('Batal / Kembali ke laporan')
+            ->assertSee(route('reports.index', ['range' => 'today', 'metode' => 'utang']))
             ->assertSee('TRX-PDF-DEBT')
             ->assertDontSee('TRX-PDF-CASH')
             ->assertViewHas('summary', fn (array $summary) => $summary['count'] === 1 && $summary['total'] === 12000);

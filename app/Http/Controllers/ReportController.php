@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Transaction;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -33,6 +35,7 @@ class ReportController extends Controller
             'total' => (int) (clone $base)->sum('total'),
             'cash' => (int) (clone $base)->where('payment_method', Transaction::CASH)->sum('total'),
             'debt' => (int) (clone $base)->where('payment_method', Transaction::DEBT)->sum('total'),
+            'qris' => (int) (clone $base)->where('payment_method', Transaction::QRIS)->sum('total'),
             'cost' => (int) (clone $base)->sum('total_cost'),
         ];
         $summary['profit'] = $summary['total'] - $summary['cost'];
@@ -44,6 +47,7 @@ class ReportController extends Controller
             'all' => $summary['count'],
             Transaction::CASH => (clone $base)->where('payment_method', Transaction::CASH)->count(),
             Transaction::DEBT => (clone $base)->where('payment_method', Transaction::DEBT)->count(),
+            Transaction::QRIS => (clone $base)->where('payment_method', Transaction::QRIS)->count(),
         ];
 
         $trxQuery = (clone $base);
@@ -181,6 +185,55 @@ class ReportController extends Controller
         ]);
     }
 
+    public function settle(Request $request, Transaction $transaction): RedirectResponse
+    {
+        $validated = $request->validate([
+            'payment_method' => ['nullable', Rule::in([Transaction::CASH, Transaction::DEBT, Transaction::QRIS])],
+            'customer_name' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        // Jika hanya mengedit nama pelanggan yang mengutang
+        if ($request->has('customer_name') && ! $request->filled('payment_method')) {
+            $newName = trim((string) ($validated['customer_name'] ?? ''));
+            $transaction->update([
+                'customer_name' => $newName !== '' ? $newName : null,
+            ]);
+
+            return back()->with(
+                'success',
+                $newName !== ''
+                    ? "Nama pengutang pada transaksi {$transaction->code} berhasil diperbarui menjadi {$newName}."
+                    : "Nama pengutang pada transaksi {$transaction->code} berhasil dikosongkan."
+            );
+        }
+
+        $wasDebt = $transaction->payment_method === Transaction::DEBT;
+        $newMethod = $validated['payment_method'] ?? $transaction->payment_method;
+
+        $payload = [
+            'payment_method' => $newMethod,
+        ];
+
+        if ($request->has('customer_name')) {
+            $newName = trim((string) ($validated['customer_name'] ?? ''));
+            $payload['customer_name'] = $newName !== '' ? $newName : null;
+        }
+
+        $transaction->update($payload);
+
+        if ($wasDebt && in_array($newMethod, [Transaction::CASH, Transaction::QRIS], true)) {
+            return back()->with(
+                'success',
+                "Status utang transaksi {$transaction->code} berhasil dilunasi melalui {$transaction->method_label}."
+            );
+        }
+
+        return back()->with(
+            'success',
+            "Metode pembayaran transaksi {$transaction->code} berhasil diubah menjadi {$transaction->method_label}."
+        );
+    }
+
     /** @return array{0: Carbon, 1: Carbon} */
     private function period(string $range, Request $request): array
     {
@@ -209,7 +262,7 @@ class ReportController extends Controller
     {
         $method = $request->query('metode', $request->query('payment_method', $request->query('method', 'all')));
 
-        return in_array($method, ['all', Transaction::CASH, Transaction::DEBT], true) ? $method : 'all';
+        return in_array($method, ['all', Transaction::CASH, Transaction::DEBT, Transaction::QRIS], true) ? $method : 'all';
     }
 
     private function csvText(string $value): string
