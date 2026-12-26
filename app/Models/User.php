@@ -20,16 +20,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
     ];
 
-    public function getStoreAddressAttribute(?string $value): string
-    {
-        return $value ?: 'Jl. Ahmad Yani No. 88';
-    }
-
-    public function getStorePhoneAttribute(?string $value): string
-    {
-        return $value ?: '0812-3456-7890';
-    }
-
     protected $hidden = [
         'password',
         'remember_token',

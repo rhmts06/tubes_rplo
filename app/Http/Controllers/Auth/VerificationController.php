@@ -17,9 +17,8 @@ class VerificationController extends Controller
             return redirect()->route('dashboard');
         }
 
-        // Pada mode lokal email hanya ditulis ke storage/logs, jadi tautan
-        // verifikasi ditampilkan langsung agar mudah dicoba.
-        $localLink = app()->isLocal()
+        // Tampilkan tautan langsung hanya saat email memang dicatat ke log lokal.
+        $localLink = app()->isLocal() && config('mail.default') === 'log'
             ? URL::temporarySignedRoute('verification.verify', now()->addMinutes(60), [
                 'id' => $request->user()->getKey(),
                 'hash' => sha1($request->user()->getEmailForVerification()),

@@ -60,4 +60,42 @@ class QrisPaymentTest extends TestCase
             ->assertViewHas('method', Transaction::QRIS)
             ->assertViewHas('methodCounts', fn (array $counts) => $counts[Transaction::QRIS] === 1);
     }
+
+    public function test_duplicate_product_lines_keep_their_distinct_price_types(): void
+    {
+        $user = User::create([
+            'name' => 'Pemilik',
+            'email' => 'owner@example.test',
+            'password' => 'password',
+        ]);
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $category = Category::create(['name' => 'Minuman']);
+        $product = Product::create([
+            'category_id' => $category->id,
+            'name' => 'Air Mineral',
+            'stock' => 10,
+            'min_stock' => 1,
+            'cost_price' => 3000,
+            'sell_price' => 5000,
+            'wholesale_cost_price' => 2500,
+            'wholesale_price' => 4000,
+        ]);
+
+        $this->actingAs($user)
+            ->postJson(route('pos.checkout'), [
+                'items' => [
+                    ['product_id' => $product->id, 'quantity' => 2, 'price_type' => 'satuan'],
+                    ['product_id' => $product->id, 'quantity' => 3, 'price_type' => 'grosir'],
+                ],
+                'payment_method' => Transaction::CASH,
+            ])
+            ->assertOk()
+            ->assertJsonPath('total', 22000);
+
+        $transaction = Transaction::with('items')->firstOrFail();
+        $this->assertCount(2, $transaction->items);
+        $this->assertSame([10000, 12000], $transaction->items->pluck('subtotal')->all());
+        $this->assertDatabaseHas('products', ['id' => $product->id, 'stock' => 5]);
+    }
 }

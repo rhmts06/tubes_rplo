@@ -68,4 +68,29 @@ class StoreProfileTest extends TestCase
             'store_phone' => '081234567890',
         ]);
     }
+
+    public function test_empty_store_contact_fields_show_empty_state_labels(): void
+    {
+        $user = User::create([
+            'name' => 'Matos',
+            'email' => 'owner@example.test',
+            'password' => 'password',
+            'store_name' => 'Warung Berkah',
+            'store_address' => null,
+            'store_phone' => null,
+        ]);
+        $user->forceFill(['email_verified_at' => now()])->save();
+
+        $this->actingAs($user)
+            ->get(route('store.show'))
+            ->assertOk()
+            ->assertSee('Belum diisi')
+            ->assertDontSee('Jl. Ahmad Yani No. 88')
+            ->assertDontSee('0812-3456-7890');
+
+        $this->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Alamat belum diisi')
+            ->assertSee('No. HP belum diisi');
+    }
 }

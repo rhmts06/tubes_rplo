@@ -14,18 +14,20 @@ class CheckoutService
      * Menyimpan transaksi penjualan dan mengurangi stok produk.
      * Harga selalu diambil dari database (bukan dari browser) agar total akurat.
      *
-     * @param  array<int, array{product_id:int, quantity:int}>  $items
+     * @param  array<int, array{product_id:int, quantity:int, price_type?:'satuan'|'grosir'}>  $items
      */
     public function process(User $user, array $items, string $paymentMethod, ?string $customerName = null): Transaction
     {
         return DB::transaction(function () use ($user, $items, $paymentMethod, $customerName) {
-            // Gabungkan jika produk yang sama muncul dua kali.
+            // Gabungkan baris dengan tipe harga sama, tetapi pertahankan tipe berbeda.
             $wanted = [];
-            $wantedTypes = [];
+            $wantedLines = [];
             foreach ($items as $item) {
                 $id = (int) $item['product_id'];
-                $wanted[$id] = ($wanted[$id] ?? 0) + (int) $item['quantity'];
-                $wantedTypes[$id] = ($item['price_type'] ?? 'satuan') === 'grosir' ? 'grosir' : 'satuan';
+                $quantity = (int) $item['quantity'];
+                $priceType = ($item['price_type'] ?? 'satuan') === 'grosir' ? 'grosir' : 'satuan';
+                $wanted[$id] = ($wanted[$id] ?? 0) + $quantity;
+                $wantedLines[$id][$priceType] = ($wantedLines[$id][$priceType] ?? 0) + $quantity;
             }
 
             $products = Product::whereIn('id', array_keys($wanted))
@@ -52,23 +54,25 @@ class CheckoutService
                     ]);
                 }
 
-                $isWholesale = ($wantedTypes[$productId] ?? 'satuan') === 'grosir' && ! is_null($product->wholesale_price);
-                $unitPrice = $isWholesale ? (int) $product->wholesale_price : (int) $product->sell_price;
-                $unitCost = $isWholesale
-                    ? (int) (! is_null($product->wholesale_cost_price) ? $product->wholesale_cost_price : $product->cost_price)
-                    : (int) $product->cost_price;
-                $subtotal = $unitPrice * $qty;
-                $total += $subtotal;
-                $totalCost += $unitCost * $qty;
+                foreach ($wantedLines[$productId] as $priceType => $lineQty) {
+                    $isWholesale = $priceType === 'grosir' && ! is_null($product->wholesale_price);
+                    $unitPrice = $isWholesale ? (int) $product->wholesale_price : (int) $product->sell_price;
+                    $unitCost = $isWholesale
+                        ? (int) (! is_null($product->wholesale_cost_price) ? $product->wholesale_cost_price : $product->cost_price)
+                        : (int) $product->cost_price;
+                    $subtotal = $unitPrice * $lineQty;
+                    $total += $subtotal;
+                    $totalCost += $unitCost * $lineQty;
 
-                $lines[] = [
-                    'product_id' => $product->id,
-                    'product_name' => $isWholesale ? "{$product->name} (Grosir)" : $product->name,
-                    'quantity' => $qty,
-                    'price' => $unitPrice,
-                    'cost_price' => $unitCost,
-                    'subtotal' => $subtotal,
-                ];
+                    $lines[] = [
+                        'product_id' => $product->id,
+                        'product_name' => $isWholesale ? "{$product->name} (Grosir)" : $product->name,
+                        'quantity' => $lineQty,
+                        'price' => $unitPrice,
+                        'cost_price' => $unitCost,
+                        'subtotal' => $subtotal,
+                    ];
+                }
             }
 
             $transaction = Transaction::create([

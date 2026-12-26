@@ -29,7 +29,17 @@ class StoreProductRequest extends FormRequest
             'wholesale_cost_price' => ['nullable', 'integer', 'min:0', 'max:100000000'],
             'wholesale_price' => $wholesalePriceRules,
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'cropped_photo' => ['nullable', 'string'],
+            'cropped_photo' => [
+                'nullable',
+                'bail',
+                'string',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    if (! preg_match('/^data:image\/(png|jpeg|jpg|webp);base64,(.+)$/i', $value, $matches)
+                        || base64_decode($matches[2], true) === false) {
+                        $fail('Foto hasil pemotongan tidak valid. Unggah ulang foto atau pilih ulang area pemotongan.');
+                    }
+                },
+            ],
             'crop_zoom' => ['nullable', 'numeric'],
             'crop_x' => ['nullable', 'numeric'],
             'crop_y' => ['nullable', 'numeric'],
@@ -49,6 +59,7 @@ class StoreProductRequest extends FormRequest
             'wholesale_cost_price' => 'harga modal grosir',
             'wholesale_price' => 'harga jual grosir',
             'photo' => 'foto',
+            'cropped_photo' => 'foto hasil pemotongan',
         ];
     }
 

@@ -4573,6 +4573,16 @@ body {
         grid-template-columns: minmax(0, 1fr) minmax(350px, 400px);
         gap: 22px;
     }
+
+    .page-pos .cart {
+        max-height: calc(100vh - 48px);
+    }
+
+    .page-pos .cart-items {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+    }
 }
 
 @media (max-width: 899px) {

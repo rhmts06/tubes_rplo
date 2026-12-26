@@ -28,8 +28,8 @@ class PasswordResetController extends Controller
             function ($user, $token) use (&$localLink) {
                 $user->sendPasswordResetNotification($token);
 
-                // Mode lokal: tampilkan tautan karena email hanya masuk ke log.
-                if (app()->isLocal()) {
+                // Tampilkan tautan langsung hanya saat email memang dicatat ke log lokal.
+                if (app()->isLocal() && config('mail.default') === 'log') {
                     $localLink = route('password.reset', [
                         'token' => $token,
                         'email' => $user->getEmailForPasswordReset(),
